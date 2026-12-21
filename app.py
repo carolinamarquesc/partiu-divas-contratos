@@ -363,7 +363,7 @@ if viagem_id_url:
         uso_imagem_menor = st.selectbox("Uso de Imagem de Menores (12 a 17 anos) *", ["AUTORIZA", "NÃO AUTORIZA", "NÃO HÁ MENORES NA RESERVA"], key="sel_img_menor")
 
     st.markdown("### ✍️ Assinatura Digital da Contratante")
-       aceite_termos = st.checkbox("Declaro que li atentamente e concordo integralmente com todas as cláusulas deste contrato. *")
+    aceite_termos = st.checkbox("Declaro que li atentamente e concordo integralmente com todas as cláusulas deste contrato. *")
     st.caption("Desenhe sua assinatura no quadro branco abaixo usando o dedo (no celular) ou o mouse:")
 
     canvas_result = st_canvas(
