@@ -1,5 +1,5 @@
 import streamlit as st
-from streamlit_drawable_canvas import st_canvas
+
 from fpdf import FPDF
 from PIL import Image
 import sqlite3
@@ -364,33 +364,25 @@ if viagem_id_url:
 
     st.markdown("### ✍️ Assinatura Digital da Contratante")
     aceite_termos = st.checkbox("Declaro que li atentamente e concordo integralmente com todas as cláusulas deste contrato. *")
-    st.caption("Desenhe sua assinatura no quadro branco abaixo usando o dedo (no celular) ou o mouse:")
-
-    canvas_result = st_canvas(
-        fill_color="rgba(255, 255, 255, 0)",
-        stroke_width=2,
-        stroke_color="#000000",
-        background_color="#FFFFFF",
-        height=150,
-        width=500,
-        drawing_mode="freedraw",
-        key="canvas_assinatura",
-    )
+    st.caption("Para formalizar sua assinatura eletrônica (MP 2.200-2/2001), digite seu **Nome Completo exatamente como no documento** no campo abaixo:")
+    assinatura_texto = st.text_input("Assinatura Eletrônica (Digite seu Nome Completo) *", placeholder="Ex: Maria Aparecida da Silva")
 
     if st.button("✅ Finalizar e Assinar Contrato", type="primary", use_container_width=True):
         if not (nome and cpf and rg and nascimento and telefone and email and endereco and emergencia_nome and emergencia_tel):
             st.error("Por favor, preencha todos os campos obrigatórios marcados com *.")
         elif not aceite_termos:
             st.error("Você precisa marcar a caixa confirmando que leu e concorda com os termos do contrato.")
-        elif canvas_result.image_data is None or canvas_result.image_data[:, :, 3].sum() == 0:
-            st.error("Por favor, desenhe sua assinatura no quadro branco antes de finalizar.")
+        elif len(assinatura_texto.strip()) < 5:
+            st.error("Por favor, digite seu nome completo no campo de Assinatura Eletrônica antes de finalizar.")
         else:
-            img = Image.fromarray(canvas_result.image_data.astype("uint8"), "RGBA")
-            fundo_branco = Image.new("RGB", img.size, (255, 255, 255))
-            fundo_branco.paste(img, mask=img.split()[3])
+            from PIL import ImageDraw, ImageFont
+            img = Image.new("RGB", (500, 120), (255, 255, 255))
+            draw = ImageDraw.Draw(img)
+            draw.text((20, 45), f"Assinado digitalmente por: {assinatura_texto.strip()}", fill=(0, 0, 0))
             buf = io.BytesIO()
-            fundo_branco.save(buf, format="PNG")
+            img.save(buf, format="PNG")
             assinatura_bytes = buf.getvalue()
+
 
             contrato_id = str(uuid.uuid4())
             ip_cli = get_client_ip()
