@@ -1,4 +1,5 @@
 streamlit
+streamlit-drawable-canvas-fix
 fpdf2
 pandas
 openpyxl
