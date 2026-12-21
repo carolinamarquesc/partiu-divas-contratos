@@ -379,17 +379,16 @@ if viagem_id_url:
 
     if st.button("✅ Finalizar e Assinar Contrato", type="primary", use_container_width=True):
         campos_obrigatorios = {
-        "Nome Completo": nome, "CPF": cpf, "RG ou CNH": rg,
-        "Data de Nascimento": nascimento, "Telefone / WhatsApp": telefone,
-        "E-mail": email, "Endereço Completo": endereco,
-        "Contato de Emergência (Nome)": emergencia_nome,
-        "Contato de Emergência (Telefone)": emergencia_tel
-         }
+            "Nome Completo": nome, "CPF": cpf, "RG ou CNH": rg,
+            "Data de Nascimento": nascimento, "Telefone / WhatsApp": telefone,
+            "E-mail": email, "Endereço Completo": endereco,
+            "Contato de Emergência (Nome)": emergencia_nome,
+            "Contato de Emergência (Telefone)": emergencia_tel
+        }
         faltando = [campo for campo, valor in campos_obrigatorios.items() if not valor or not valor.strip()]
-    
-         if faltando:
-             st.error(f"Por favor, preencha os seguintes campos obrigatórios: **{', '.join(faltando)}**.")
 
+        if faltando:
+            st.error(f"Por favor, preencha os seguintes campos obrigatórios: **{', '.join(faltando)}**.")
         elif not aceite_termos:
             st.error("Você precisa marcar a caixa confirmando que leu e concorda com os termos do contrato.")
         elif canvas_result.image_data is None or canvas_result.image_data[:, :, 3].sum() == 0:
