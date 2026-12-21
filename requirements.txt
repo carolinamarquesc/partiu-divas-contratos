@@ -1,0 +1,5 @@
+streamlit
+streamlit-drawable-canvas
+fpdf2
+pandas
+openpyxl
