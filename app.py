@@ -385,7 +385,7 @@ if viagem_id_url:
         "Contato de Emergência (Nome)": emergencia_nome,
         "Contato de Emergência (Telefone)": emergencia_tel
          }
-         faltando = [campo for campo, valor in campos_obrigatorios.items() if not valor or not valor.strip()]
+        faltando = [campo for campo, valor in campos_obrigatorios.items() if not valor or not valor.strip()]
     
          if faltando:
              st.error(f"Por favor, preencha os seguintes campos obrigatórios: **{', '.join(faltando)}**.")
