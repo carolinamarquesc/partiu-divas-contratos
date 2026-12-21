@@ -8,7 +8,7 @@ import hashlib
 import os
 import io
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import pandas as pd
 
 # ==========================================
@@ -404,7 +404,8 @@ if viagem_id_url:
 
             contrato_id = str(uuid.uuid4())
             ip_cli = get_client_ip()
-            data_ass = datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
+            data_ass = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y às %H:%M:%S")
+
 
             dados_dict = {
                 "nome": nome, "cpf": cpf, "rg": rg, "nascimento": nascimento,
