@@ -26,6 +26,13 @@ os.makedirs("contratos_pdf", exist_ok=True)
 DB_PATH = "partiu_divas.db"
 
 st.set_page_config(page_title=f"{NOME_AGENCIA} - Contratos", page_icon="🚌", layout="centered")
+st.markdown("""
+    <style>
+    header[data-testid="stHeader"] {display: none;}
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    </style>
+""", unsafe_allow_html=True)
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
