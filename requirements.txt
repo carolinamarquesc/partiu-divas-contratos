@@ -3,3 +3,4 @@ streamlit-drawable-canvas-fix
 fpdf2
 pandas
 openpyxl
+st-gsheets-connection
