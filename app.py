@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit_gsheets import GSheetsConnection
 from streamlit_drawable_canvas import st_canvas
 from fpdf import FPDF
 from PIL import Image
@@ -489,6 +490,43 @@ else:
                     ))
                     conn.commit()
                     conn.close()
+                                # --- ENVIO AUTOMÁTICO PARA O GOOGLE SHEETS ---
+            try:
+                conn_gsheets = st.connection("gsheets", type=GSheetsConnection)
+                df_atual = conn_gsheets.read(worksheet="Todos_Contratos", ttl=0)
+                
+                acomp_texto = ", ".join(
+                    [f"{a.get('nome', '')} (CPF/Doc: {a.get('doc', '')} - Nasc: {a.get('nasc', '')})" for a in acompanhantes_lista]
+                ) if acompanhantes_lista else "Nenhum"
+
+                nova_linha = pd.DataFrame([{
+                    "Data_Assinatura": data_ass,
+                    "Viagem": viagem["destino"],
+                    "Data_Viagem": viagem["data_viagem"],
+                    "Nome_Completo": nome,
+                    "CPF": cpf,
+                    "RG": rg,
+                    "Data_Nascimento": nascimento,
+                    "Telefone": telefone,
+                    "Instagram": instagram,
+                    "Email": email,
+                    "Endereco": endereco,
+                    "Ponto_Embarque": viagem["embarque"],
+                    "Contato_Emergencia": f"{emergencia_nome} ({emergencia_tel})",
+                    "Alergias": qual_alergia if qual_alergia else "Não",
+                    "Medicamentos": qual_med if qual_med else "Não",
+                    "Restricoes_Saude": qual_rest if qual_rest else "Não",
+                    "Valor_Forma_Pagamento": f"R$ {viagem['valor']} - {viagem['condicoes']}",
+                    "Acompanhante_Menor": acomp_texto,
+                    "Autorizacao_Imagem": f"Titular: {uso_imagem} | Menor: {uso_imagem_menor}",
+                    "Status_Assinatura": f"Assinado (ID: {contrato_id[:8]})"
+                }])
+
+                df_atualizado = pd.concat([df_atual, nova_linha], ignore_index=True)
+                conn_gsheets.update(worksheet="Todos_Contratos", data=df_atualizado)
+            except Exception as e:
+                st.warning("Contrato gerado, mas houve um atraso ao sincronizar com a planilha.")
+
                     st.success(f"Viagem para **{v_destino}** cadastrada! Vá para a aba 'Viagens, Contratos e Listas' para pegar o link.")
                 else:
                     st.error("Preencha os campos obrigatórios (*).")
