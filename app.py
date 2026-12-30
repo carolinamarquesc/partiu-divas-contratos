@@ -439,10 +439,11 @@ if viagem_id_url:
                     [f"{a.get('nome', '')} (CPF/Doc: {a.get('doc', '')} - Nasc: {a.get('nasc', '')})" for a in acompanhantes_lista]
                 ) if acompanhantes_lista else "Nenhum"
 
+                v_dict = dict(viagem)
                 nova_linha = pd.DataFrame([{
                     "Data_Assinatura": data_ass,
-                    "Viagem": viagem["destino"],
-                    "Data_Viagem": viagem["data_viagem"],
+                    "Viagem": v_dict.get("destino", ""),
+                    "Data_Viagem": v_dict.get("data_viagem", ""),
                     "Nome_Completo": nome,
                     "CPF": cpf,
                     "RG": rg,
@@ -451,17 +452,16 @@ if viagem_id_url:
                     "Instagram": instagram,
                     "Email": email,
                     "Endereco": endereco,
-                    "Ponto_Embarque": viagem["embarque"],
+                    "Ponto_Embarque": v_dict.get("embarque", v_dict.get("local_embarque", "")),
                     "Contato_Emergencia": f"{emergencia_nome} ({emergencia_tel})",
                     "Alergias": qual_alergia if qual_alergia else "Não",
                     "Medicamentos": qual_med if qual_med else "Não",
                     "Restricoes_Saude": qual_rest if qual_rest else "Não",
-                    "Valor_Forma_Pagamento": f"R$ {viagem['valor']} - {viagem['condicoes']}",
+                    "Valor_Forma_Pagamento": f"R$ {v_dict.get('valor', '')} - {v_dict.get('condicoes', v_dict.get('condicoes_pagamento', ''))}",
                     "Acompanhante_Menor": acomp_texto,
                     "Autorizacao_Imagem": f"Titular: {uso_imagem} | Menor: {uso_imagem_menor}",
                     "Status_Assinatura": f"Assinado (ID: {contrato_id[:8]})"
                 }])
-
                 df_atualizado = pd.concat([df_atual, nova_linha], ignore_index=True)
                 conn_gsheets.update(worksheet="Todos_Contratos", data=df_atualizado)
             except Exception as e:
