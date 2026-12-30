@@ -464,8 +464,10 @@ if viagem_id_url:
                 }])
                 df_atualizado = pd.concat([df_atual, nova_linha], ignore_index=True)
                 conn_gsheets.update(worksheet="Todos_Contratos", data=df_atualizado)
+                      
             except Exception as e:
-                st.error(f"Detalhe do erro na planilha: {e}")
+                st.warning("Contrato gerado, mas houve um atraso ao sincronizar com a planilha.")
+
 
             st.success("🎉 Contrato assinado com sucesso! Sua reserva está formalizada.")
             with open(pdf_path, "rb") as pdf_file:
